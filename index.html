@@ -473,7 +473,7 @@ const SLIDES = [
 • Suppose the agent wrote the code, ran the backtest, looked at the result, and told me it all checks out. Which part of that would I be comfortable putting my name on?
 • That’s what I want to get into today. What would give us enough confidence to use the result? Who gets to decide? And once we’ve seen the agent do this a few times, how much can we let it do on its own?
 [Before you walk on: timing. Four demos played in full run 9:45, which won't fit. Played as cued they come to about 5½ minutes: vibe coding 0:06–0:56 and 2:12–2:30, control full (2:05), validation full (1:12), audit 1:05–1:50 and 2:30–2:55. Cue points were read off stills taken every 6–10 seconds, so allow ±5 seconds.]
-[If you're behind, cut in this order: (1) second half of the vibe-coding clip, stop at "Accept this plan?" and describe the backtest; (2) slide 16, take one answer instead of three; (3) slide 19, one sentence; (4) the audit demo, describe it over slide 24.]
+[If you're behind, cut in this order: (1) second half of the vibe-coding clip, stop at "Accept this plan?" and describe what the app produced; (2) slide 16, take one answer instead of three; (3) slide 19, one sentence; (4) the audit demo, describe it over slide 24.]
 [Checkpoints, estimates until you've run it once with T: minute 7 at slide 8, minute 12 at slide 13, minute 17 at slide 18, minute 21 at slide 21.]
 [Kicker says "GFMI · December 2026". Change it if that isn't the event name.]`,
 html:`<div class="slide center">
@@ -527,9 +527,9 @@ html:`<div class="slide">
   </div>
 </div>`},
 
-{act:"II · The loop", notes:`• If you’ve never tried vibe coding, here’s what I mean. Say I’ve got an idea for a trading strategy. I can sit down and say, “Can you write me a backtest for this?” The agent writes the code and runs it. I look at what comes back and tell it what I want to change.
+{act:"II · The loop", notes:`• If you’ve never tried vibe coding, here’s what I mean. Say I’ve got an idea for a trading strategy. I’m not asking for one backtest. I can sit down and say, “Build me an app where I can run backtests for this.” The agent writes the app and runs it. I try it, look at what comes back, and tell it what I want to change.
 [Reveal the cycle.]
-• Maybe the first thing I notice is that we forgot trading costs. So I say, “Okay, include those and run it again.” That back-and-forth is what the picture on the right is getting at. I can steer the work in plain English, even if I haven’t read every line it wrote.
+• Maybe the first thing I notice is that the app has nowhere to put trading costs. So I say, “Okay, add those as an input and rerun it.” That back-and-forth is what the picture on the right is getting at. I can steer the work in plain English, even if I haven’t read every line it wrote.
 • Let me show you an actual session. Watch for the moment it stops and asks me how much I want to approve myself.`,
 html:`<div class="slide wide center">
   <h2 style="margin-bottom:14px">What does vibe coding look like?</h2>
@@ -550,8 +550,8 @@ html:`<div class="slide wide center">
 {act:"II · The loop", notes:`• There are two moments worth watching. The first one is easy to spot because the agent stops and asks me a question.
 [Play 0:06–0:56. Pause at “Accept this plan?”]
 • Right here I can send the plan back, approve the edits as they happen, or let the agent accept them. Those sound like convenience settings. They also decide whether I’m going to see the next change before it goes through.
-[Jump to 2:12–2:30. If short on time, describe the backtest.]
-• Okay, there’s a return and a Sharpe ratio. We know the code ran. If I handed you that Sharpe ratio to use in a decision, what would you want to check first? Approving the plan a minute ago didn’t answer that question for us.`,
+[Jump to 2:12–2:30. If short on time, describe the app and what it produced.]
+• Okay, the app is running and it gives me a return and a Sharpe ratio. We know the app works. We don’t yet know the numbers are right. If I handed you that Sharpe ratio to use in a decision, what would you want to check first? Approving the plan a minute ago didn’t answer that question for us.`,
 html:`<div class="slide demo">
   <div class="vidbox">
     <video src="demo-vibe-coding.mp4" poster="poster-vibe-coding.jpg" playsinline controls preload="metadata"></video>
@@ -564,8 +564,8 @@ html:`<div class="slide demo">
   </div>
 </div>`},
 
-{act:"II · The loop", notes:`• That was one turn from my side of the keyboard. I asked for a backtest and got a result. Think about how much work fits inside that one turn, though.
-• The first time around, I might ask for just the function that calculates returns. I read it and try it on three prices I can check by hand. Next time I might say, “Run the whole backtest and bring me the trades.” Same kind of conversation, but now a lot more happens before I see anything.
+{act:"II · The loop", notes:`• That was one turn from my side of the keyboard. I asked for an app that makes backtests and got a working one. Think about how much work fits inside that one turn, though.
+• The first time around, I might ask for just the function that calculates returns. I read it and try it on three prices I can check by hand. Next time I might say, “Build the whole app, run a backtest through it, and show me the trades.” Same kind of conversation, but now a lot more happens before I see anything.
 [Pause on the diagram.]
 • That’s what I mean by the loop getting bigger. The agent can make an edit, run a test, fix something, and try again inside one turn of my loop. So when it comes back to me, what exactly am I checking?`,
 html:`<div class="slide center">
@@ -602,7 +602,7 @@ html:`<div class="slide wide">
   <div class="fn">Traces to Walter A. Shewhart (1939), via Deming; named Plan&ndash;Do&ndash;Check&ndash;Act by Japanese practitioners in 1951.</div>
 </div>`},
 
-{act:"III · The loop isn't new", notes:`• Look at the two wheels. On the left, Do might mean running that small batch. On the right, it’s the agent running my backtest. Either way, something happened and I’ve got a result I can check.
+{act:"III · The loop isn't new", notes:`• Look at the two wheels. On the left, Do might mean running that small batch. On the right, it’s the agent building my backtest app and running it. Either way, something happened and I’ve got a result I can check.
 • Where does Act show up in the chat? It’s me saying, “Keep that change,” or “That result looks odd, go back a step.” Then my next prompt kicks off another pass.
 • The diagrams line up well enough that we can borrow a question from quality control. Who’s responsible for each of those steps?`,
 html:`<div class="slide wide center">
