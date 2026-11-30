@@ -472,7 +472,7 @@ const SLIDES = [
 {act:"", notes:`• I’m Nick. I work with financial institutions at Domino, and before that I worked as a quant. So when an agent hands me a backtest, my first instinct is to look at the return. My second is to ask, okay, how did we get that number?
 • Suppose the agent wrote the code, ran the backtest, looked at the result, and told me it all checks out. Which part of that would I be comfortable putting my name on?
 • That’s what I want to get into today. What would give us enough confidence to use the result? Who gets to decide? And once we’ve seen the agent do this a few times, how much can we let it do on its own?
-[Before you walk on: timing. Four demos played in full run 9:45, which won't fit. Played as cued they come to about 5½ minutes: vibe coding 0:06–0:56 and 2:12–2:30, control full (2:05), validation full (1:12), audit 1:05–1:50 and 2:30–2:55. Cue points were read off stills taken every 6–10 seconds, so allow ±5 seconds.]
+[Before you walk on: timing. Four demos played in full run 9:45, which won't fit. Played as cued they come to about 5½ minutes: vibe coding 0:20–0:52, 1:28–1:34 and 2:12–2:30, control full (2:05), validation full (1:12), audit 1:05–1:50 and 2:30–2:55. Cue points were read off stills taken every 6–10 seconds, so allow ±5 seconds.]
 [If you're behind, cut in this order: (1) second half of the vibe-coding clip, stop at "Accept this plan?" and describe what the app produced; (2) slide 16, take one answer instead of three; (3) slide 19, one sentence; (4) the audit demo, describe it over slide 24.]
 [Checkpoints, estimates until you've run it once with T: minute 7 at slide 8, minute 12 at slide 13, minute 17 at slide 18, minute 21 at slide 21.]
 [Kicker says "GFMI · December 2026". Change it if that isn't the event name.]`,
@@ -548,10 +548,15 @@ html:`<div class="slide wide center">
 </div>`},
 
 {act:"II · The loop", notes:`• There are two moments worth watching. The first one is easy to spot because the agent stops and asks me a question.
-[Play 0:06–0:56. Pause at “Accept this plan?”]
-• Right here I can send the plan back, approve the edits as they happen, or let the agent accept them. Those sound like convenience settings. They also decide whether I’m going to see the next change before it goes through.
+[Play 0:20–0:52. The prompt finishes typing around 0:26. Pause at “Accept this plan?”, which comes up around 0:44.]
+• Look at what I typed: “Create a plan to create a flask/react application that allows me to explore pair trading strategies based on sp500 equities.” I asked for a plan, not for code. The agent read some Domino app instructions, then asked me where the app would run before it wrote anything.
+• Right here I can approve and let it accept edits automatically, approve and review each edit, or keep planning. Those sound like convenience settings. They also decide whether I’m going to see the next change before it goes through.
+[Optional, 0:56–1:04: after the plan is approved, the first shell command still stops with “Allow this bash command?” Say one sentence: approving edits isn’t the same as approving commands.]
+[Jump to 1:28–1:34 and let the agent’s summary sit on screen. Read one line aloud.]
+• This is the agent’s own summary. It says the tests pass and it smoke-tested the endpoints. It also says it couldn’t run the front-end build in its sandbox and that I should run the build myself. That’s the agent telling me what it didn’t check. I’ll take that over a clean “all done.”
 [Jump to 2:12–2:30. If short on time, describe the app and what it produced.]
-• Okay, the app is running and it gives me a return and a Sharpe ratio. We know the app works. We don’t yet know the numbers are right. If I handed you that Sharpe ratio to use in a decision, what would you want to check first? Approving the plan a minute ago didn’t answer that question for us.`,
+• Okay, the app is running. It gives me a return, a Sharpe ratio, a trade log and an equity curve. We know the app works. We don’t yet know the numbers are right. If I handed you that Sharpe ratio to use in a decision, what would you want to check first? Approving the plan a minute ago didn’t answer that question for us.
+[If you want to point at something: the equity curve is labeled “spread P&L, unit position size”, so the total return is in spread units, not a percentage. There are five trades, and one of them is more than half the profit. The backtest tab has no input for trading costs.]`,
 html:`<div class="slide demo">
   <div class="vidbox">
     <video src="demo-vibe-coding.mp4" poster="poster-vibe-coding.jpg" playsinline controls preload="metadata"></video>
@@ -864,12 +869,16 @@ html:`<div class="slide">
   </div>
 </div>`},
 
-{act:"VII · Evidence", notes:`[Play the full control clip, about 2:05. Start with the access policy.]
-• Here’s where the operating team gets a say before a request goes through. Which models can this agent call? What tools and data should it be able to reach for this job?
-[Point to the replay panel.]
-• This “would fire” result is worth a look. We’ve got a captured request, and we can see what the proposed rule would have done with it. If that was a perfectly reasonable request, I’d want to know that before enabling the rule.
-• That gives the team a concrete case to discuss. Do we really want to block this? If we do, we can explain why.
-[Check this before you present: I read “would fire” and the replay panel off the screen, because the clip has no audio. You know how replay behaves in the product. If it doesn’t work the way I described, say “replay” and “would fire” and leave the shadow comparison out.]
+{act:"VII · Evidence", notes:`[Play the control clip, about 2:05. The first 20 seconds tour the gateway. If you’re short on time, start at 0:20 on Access Policies.]
+• Here’s where the operating team gets a say before a request goes through. Which models can this agent call, and who is allowed to use them? Then the guardrails page. There’s already a PII redactor running as an LLM check.
+[Play through 0:28–1:15 while you talk over it.]
+• I’m adding a second check: a toxicity evaluator that runs on one of the gateway’s own models. Then I write the rule. Apply it to prompts, deny the request, trigger at a sensitivity of 0.5. The screen warns that an LLM check adds a couple of seconds of latency to every request. That’s a real trade-off. A stronger check costs time on every call.
+• Somebody on this team picked that 0.5, on this screen, and it’s in the audit trail. [Optional: show the trail at 1:20–1:28, with the rule creates listed.]
+[Jump to 1:35–1:58. A logged request opens, then the replay panel. Point to “2 would fire.”]
+• This “would fire” result is worth a look. We’ve got a captured request, and we can see what the proposed rules would have done with it. Nothing is blocked. It just tells me. Here the secrets rule says it would deny it and the PII judge says it would redact it, with a score of 0.75. The text it reacted to is highlighted.
+• If that was a perfectly reasonable request, I’d want to know that before enabling the rule. That gives the team a concrete case to discuss. Do we really want to block this? If we do, we can explain why.
+• And the replays are in the audit trail too, next to the rule creates and deletes.
+[Check this before you present: I read the replay panel and “would fire” off the screen, because the clip has no audio. In the clip the captured request looks like a privacy-judge prompt that lists categories like passwords and API keys, so the highlighted text may be category descriptions and not real secrets. Look at it once and decide whether you want to call that out. You know how replay behaves in the product. If it doesn’t work the way I described, say “replay” and “would fire” and leave the shadow comparison out.]
 [Be straight about what this shows: a control tested against past traffic before it goes live. It does not show an agent being promoted from shadow mode to more authority. That part is how you’d run it, not something in these clips.]`,
 html:`<div class="slide demo">
   <div class="vidbox">
@@ -883,10 +892,15 @@ html:`<div class="slide demo">
   </div>
 </div>`},
 
-{act:"VII · Evidence", notes:`[Play the full validation clip, about 1:12. Pause on a finding.]
-• Here the agent is reading a submission section by section against requirements it was given. Look at what comes back. There’s a finding, there’s a severity, and there’s a point where a reviewer has to decide what to do with it.
-• If I’m that reviewer, I want to know which requirement the agent thinks we missed. Then I can go back to the evidence. Maybe the finding is real. Maybe the submission deals with it somewhere else.
-• This is why I care who wrote the test and who can reject the finding. The fact that a second model read the submission only tells me that a second model read it.`,
+{act:"VII · Evidence", notes:`[Optional lead-in, 0:10–0:55: registering a new model from two files, a README and a Python file, then clicking “Find supporting docs with AI.” Skip it if you’re short on time.]
+[Play 1:05–1:50. Point to “AI suggested,” its source, then the evidence mapping.]
+• Take one of these suggested answers. The model description is marked “AI suggested,” and the line under it says it came from the README and the code. If I’m about to accept it, I can follow it back to where it came from. If the source says something different, that’s a concrete reason to change the answer. The banner says the AI filled three fields and to review them.
+• Then it gets to the evidence. [1:30–1:45] It picks the policies, which here are the required lifecycle policy and SR 11-7. It works out a risk tier and extracts answers for the evidence fields in batches. That saves someone a lot of typing. The reviewer’s job is to work out whether the evidence actually supports the answers.
+[Brief pause on 1:55–2:15, the review screen and the confirmation.]
+• The review screen says 145 evidence items will be pre-filled. On the confirmation, it submitted 142, and it says three had no captured value. It didn’t make up the missing ones.
+[Jump to 2:30–2:55. Point to the approval screen.]
+• Now look at who can approve. The risk tier question lays out the approval level for each tier. Critical goes to a committee chair, medium to an MRM manager, low to an analyst. This stage is sitting at “Approval Pending.” The approver can approve, send it back, or reject, and a reason is required for the last two. If audit asks about this later, there’s a record of the evidence behind the submission and the approval authority for that tier.
+[Optional, 3:05–3:20: the Attachments tab. Each file is tied to a commit.]`,
 html:`<div class="slide demo">
   <div class="vidbox">
     <video src="demo-validate.mp4" poster="poster-validate.jpg" playsinline controls preload="metadata"></video>
