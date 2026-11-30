@@ -892,15 +892,15 @@ html:`<div class="slide demo">
   </div>
 </div>`},
 
-{act:"VII · Evidence", notes:`[Optional lead-in, 0:10–0:55: registering a new model from two files, a README and a Python file, then clicking “Find supporting docs with AI.” Skip it if you’re short on time.]
-[Play 1:05–1:50. Point to “AI suggested,” its source, then the evidence mapping.]
-• Take one of these suggested answers. The model description is marked “AI suggested,” and the line under it says it came from the README and the code. If I’m about to accept it, I can follow it back to where it came from. If the source says something different, that’s a concrete reason to change the answer. The banner says the AI filled three fields and to review them.
-• Then it gets to the evidence. [1:30–1:45] It picks the policies, which here are the required lifecycle policy and SR 11-7. It works out a risk tier and extracts answers for the evidence fields in batches. That saves someone a lot of typing. The reviewer’s job is to work out whether the evidence actually supports the answers.
-[Brief pause on 1:55–2:15, the review screen and the confirmation.]
-• The review screen says 145 evidence items will be pre-filled. On the confirmation, it submitted 142, and it says three had no captured value. It didn’t make up the missing ones.
-[Jump to 2:30–2:55. Point to the approval screen.]
-• Now look at who can approve. The risk tier question lays out the approval level for each tier. Critical goes to a committee chair, medium to an MRM manager, low to an analyst. This stage is sitting at “Approval Pending.” The approver can approve, send it back, or reject, and a reason is required for the last two. If audit asks about this later, there’s a record of the evidence behind the submission and the approval authority for that tier.
-[Optional, 3:05–3:20: the Attachments tab. Each file is tied to a commit.]`,
+{act:"VII · Evidence", notes:`[Play the validation clip, about 1:12. If you’re short on time, start at 0:16, after the model has been picked from the inventory.]
+• We start from a model in the inventory. It’s an auto-pricing model at the intake stage with three findings already open against it. The validation tab says what the agent is going to do. It maps the model onto a validation template, works out which sections apply, and runs a test, an assessment, or a draft for each one. Here, fifteen of sixteen sections apply. [0:16]
+• Two things to notice. The agent reads the platform record: the registry, the experiment run, the governance bundle, the open findings. It isn’t reading the model owner’s own summary. And the pass criteria came with the template. Thresholds like “at least six of seven core metadata fields” were written down before the agent ran.
+[Play the red-team run, 0:16–0:46. Point to the box that says it hunts for weaknesses rather than confirming the model is fine.]
+• This one is deliberately skeptical. It looks at the context and documentation, then the code and reproducibility, then the governance guidelines. Out comes a FAIL with six issues, each with a suggested fix. The footer says which model wrote it.
+[Pause on a section result, 1:00–1:08. Point to the table, then to “Human reviewer must…”]
+• Here’s the documentation check. Core metadata is four of seven fields. There’s no model card. The registry has one training metric. It found a Gini and an AUC in the governance answers, but not in the registry or a model card, and it marks that as a gap. It didn’t take those numbers on faith.
+• Now the last line: “Human reviewer must…”, followed by three things. The agent didn’t approve or reject anything. The status stays at “Attention” and it names what a person has to confirm. If I’m that reviewer, I want to know which requirement the agent thinks we missed. Then I can go back to the evidence. Maybe the finding is real. Maybe the submission deals with it somewhere else.
+• This is why I care who wrote the test and who can reject the finding. The fact that a second model read the submission only tells me that a second model read it.`,
 html:`<div class="slide demo">
   <div class="vidbox">
     <video src="demo-validate.mp4" poster="poster-validate.jpg" playsinline controls preload="metadata"></video>
@@ -913,11 +913,15 @@ html:`<div class="slide demo">
   </div>
 </div>`},
 
-{act:"VII · Evidence", notes:`[Play 1:05–1:50. Point to “AI suggested,” its source, then the evidence mapping.]
-• Take one of these suggested answers. If I’m about to accept it, I can follow it back to where it came from. If the source says something different, that’s a concrete reason to change the answer.
-• The agent has filled in 145 evidence items here. That saves someone a lot of typing. The reviewer’s job is to work out whether the evidence actually supports the answers.
+{act:"VII · Evidence", notes:`[Optional lead-in, 0:10–0:55: registering a new model from two files, a README and a Python file, then clicking “Find supporting docs with AI.” Skip it if you’re short on time.]
+[Play 1:05–1:50. Point to “AI suggested,” its source, then the evidence mapping.]
+• Take one of these suggested answers. The model description is marked “AI suggested,” and the line under it says it came from the README and the code. If I’m about to accept it, I can follow it back to where it came from. If the source says something different, that’s a concrete reason to change the answer. The banner says the AI filled three fields and to review them.
+• Then it gets to the evidence. [1:30–1:45] It picks the policies, which here are the required lifecycle policy and SR 11-7. It works out a risk tier and extracts answers for the evidence fields in batches. That saves someone a lot of typing. The reviewer’s job is to work out whether the evidence actually supports the answers.
+[Brief pause on 1:55–2:15, the review screen and the confirmation.]
+• The review screen says 145 evidence items will be pre-filled. On the confirmation, it submitted 142, and it says three had no captured value. It didn’t make up the missing ones.
 [Jump to 2:30–2:55. Point to the approval screen.]
-• Now look at who can approve. A lower-risk model and a critical model go to different people. If audit asks about this later, there’s a record of the evidence behind the submission and the approval authority for that tier.`,
+• Now look at who can approve. The risk tier question lays out the approval level for each tier. Critical goes to a committee chair, medium to an MRM manager, low to an analyst. This stage is sitting at “Approval Pending.” The approver can approve, send it back, or reject, and a reason is required for the last two. If audit asks about this later, there’s a record of the evidence behind the submission and the approval authority for that tier.
+[Optional, 3:05–3:20: the Attachments tab. Each file is tied to a commit.]`,
 html:`<div class="slide demo">
   <div class="vidbox">
     <video src="demo-audit.mp4" poster="poster-audit.jpg" playsinline controls preload="metadata"></video>
