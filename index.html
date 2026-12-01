@@ -486,7 +486,7 @@ html:`<div class="slide center">
 
 {act:"I · Frame", notes:`• When would you trust an agent to check its own work? It’s a hard question to answer in the abstract, so think about an analyst on your team.
 [Reveal the analyst question.]
-• Maybe you’d let them send out the same report they’ve run every Friday for a year. Now suppose they’ve rewritten the calculation behind it. Would you still let them send it without a second pair of eyes?
+• Maybe you’d let them send out the same report they’ve run every Friday for a year. Say it’s the VaR pack that goes to the CRO. Now suppose they’ve rewritten the calculation behind it. Would you still let them send it without a second pair of eyes?
 • Keep your own answer in mind. What changed between those two Fridays? And who gets to decide whether the report goes out?`,
 html:`<div class="slide">
   <h2>When do we trust an agent to check its own work?</h2>
@@ -502,14 +502,14 @@ html:`<div class="slide">
   </div>
 </div>`},
 
-{act:"I · Frame", notes:`• Here’s the question I want you to hold onto: is this good enough to use? Go back to the analyst’s Friday report. When it lands on my desk, that’s the decision I’m making. I need to be able to say, “Yep, send it,” or “Hang on, that number moved. Can we look at why?”
+{act:"I · Frame", notes:`• Here’s the question I want you to hold onto: is this good enough to use? Go back to that analyst. It’s four o’clock on Friday and the VaR pack for the CRO is ready. They need to be able to say, “Yep, send it,” or “Hang on, VaR dropped 20%. Did we lose a day of prices?”
 [Reveal the line about authority.]
-• That takes three abilities: accept the result, ask for another pass, or stop the work. If all I get is a green check and a button to click, I’m not in a position to do any of them. I’m just clicking.
+• That takes three abilities: accept the result, ask for another pass, or stop the work. If all they get is a green check and a button to click, they’re not in a position to do any of them. They’re just clicking.
 • So before we talk about the technology, who gets to make that call? Keep that in mind, because it gets interesting when the thing that wrote the report can also change how the report gets made.`,
 html:`<div class="slide">
   <h2>What decision belongs to a person?</h2>
   <p class="big" style="max-width:20ch">Is this good enough to use?</p>
-  <p style="font-family:var(--serif);font-style:italic;font-size:25px;color:var(--ink-2);max-width:46ch;margin-top:26px">The Friday report lands on your desk. “Yep, send it.” Or: “Hang on, that number moved. Can we look at why?”</p>
+  <p style="font-family:var(--serif);font-style:italic;font-size:25px;color:var(--ink-2);max-width:46ch;margin-top:26px">Friday, 4pm. The VaR pack for the CRO is ready. The analyst decides: “Yep, send it.” Or: “Hang on, VaR dropped 20%. Did we lose a day of prices?”</p>
   <p class="frag" style="font-size:24px;color:var(--ink-2);max-width:50ch;margin-top:34px">Someone needs the authority to accept the result, ask for another pass, or stop the work.</p>
 </div>`},
 
@@ -777,52 +777,67 @@ html:`<div class="slide wide">
   <div class="fn">The inspection scene is a reconstruction. These three roles illustrate how we might supervise the work today.</div>
 </div>`},
 
-{act:"VI · Trust is earned", notes:`[Aim for minute 17. Reveal one card at a time.]
-• Back to our Friday report. It’s four o’clock. Somebody has to decide whether this thing can go out. Today that’s the analyst. Before we try an agent, I want the analyst to show me what they look at and what would make them hold the report.
-• Now give the agent a copy. It writes down “send” or “hold” before it sees the analyst’s call. We compare them afterward. The interesting Friday is the one where the agent says “send” and the analyst catches a missing day of data.
-• Once it’s reliably catching cases like that, let the analyst see its recommendation before they decide. That’s a real change in the job. The agent does the first pass, but the report still waits for the analyst’s okay.
-• Eventually we might say, “If it’s the usual report and all the agreed checks pass, go ahead and send it. If a day is missing or the calculation changed, hold it for me.” Now the analyst can get through a routine Friday without touching the report. They still own the rule and can turn automatic sending off.
-• That’s a bigger loop from the analyst’s point of view. They’ve gone from checking every report to reviewing exceptions and checking whether the rule is still working. So what would make them take a step back?
-[Say before the ladder: nobody starts on it until the agent is registered and somebody owns it. Then say: months of use without a miss isn't evidence. The comparison against the analyst's call is.]`,
+{act:"VI · Trust is earned", notes:`[Aim for minute 17. Step 1 is on screen. Three clicks bring in steps 2–4, then two for the lines at the bottom.]
+• Back to the Friday report. Let’s make it concrete: it’s the VaR pack that goes to the CRO at five. An agent can build it. The question on this slide is who decides it goes out. Watch the yellow row at the bottom. That’s the whole slide.
+• Step one, the analyst decides. Nothing starts until the agent is registered and somebody owns it. Before the agent touches this, I want the analyst to write down what makes them hold the report. A missing day of prices is first on the list.
+[Click: Step 2.]
+• Shadow. The agent writes “send” or “hold” on a copy before it sees the analyst’s call, and we compare. The Friday I care about is the one where a day of prices got forward-filled, VaR looked calm, and the agent said “send.”
+[Click: Step 3.]
+• Once it’s catching those, the analyst sees its call first. That’s a real change in the job. But look at the bottom row: the analyst still sends it.
+[Click: Step 4.]
+• Then we agree a rule. If it’s the usual report and the agreed checks pass, it goes out. A missing day or a changed calculation waits for the analyst, who owns that rule and can switch auto-send off. This is the only step where the bottom row changes.
+[Click: bottom line.]
+• Six quiet months don’t prove anything. The reports it would have sent by mistake do.
+[Click: step back down.]
+• And it works in both directions. So what would make us take a step back?`,
 html:`<div class="slide wide">
-  <h2 style="margin-bottom:8px">Who can send the Friday report?</h2>
-  <p style="font-size:21px;margin-bottom:22px;max-width:70ch">Before any of this, the agent is registered and has a named owner. The decision each week is simple: send it, or hold it for review?</p>
-  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start;width:100%">
-    <div class="card lift" style="margin-top:54px;padding:20px 20px 22px">
-      <span class="n">RUNG 0</span>
-      <div style="font-family:var(--serif);font-size:25px;line-height:1.15;font-weight:600;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em">Analyst reviews</div>
-      <div style="display:flex;justify-content:center;margin:0 0 14px">${cycle({labels:['','','Check',''],r:40,ls:14,padX:36,padY:36,sw:1.8,arrow:5.4,gap:36,base:'var(--theme-quiet-ring)',tones:['var(--theme-quiet-ring)','var(--theme-quiet-ring)','var(--theme-human-ring)','var(--theme-quiet-ring)'],labelTones:['var(--theme-quiet-ring)','var(--theme-quiet-ring)','var(--accent)','var(--theme-quiet-ring)']})}</div>
-      <p style="font-size:17px;line-height:1.42;margin-bottom:14px">The analyst checks the report and decides whether to send it.</p>
-      <div class="chiprow" style="justify-content:flex-start"><span class="chip human">Analyst signs off</span></div>
+  <h2 style="margin-bottom:6px">Who sends the Friday report?</h2>
+  <p style="font-size:21px;margin-bottom:22px;max-width:70ch;color:var(--ink-2)">Each step is earned with evidence, and can be taken back.</p>
+  <div style="display:grid;grid-template-columns:118px repeat(4,1fr);gap:14px;width:100%;align-items:start">
+    <div style="display:flex;flex-direction:column;gap:10px;padding-top:0">
+      <div style="height:62px"></div>
+      <div style="height:50px;padding-top:9px;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--faint)">To get here</div>
+      <div style="height:78px;display:flex;align-items:center;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--faint)">Agent</div>
+      <div style="height:78px;display:flex;align-items:center;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--faint)">Analyst</div>
+      <div style="height:58px;display:flex;align-items:center;font-size:12.5px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:var(--faint);color:var(--accent)">Who sends it</div>
     </div>
-    <div class="card lift frag" style="margin-top:36px;padding:20px 20px 22px">
-      <span class="n">RUNG 1</span>
-      <div style="font-family:var(--serif);font-size:25px;line-height:1.15;font-weight:600;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em">Agent practices</div>
-      <div style="display:flex;justify-content:center;margin:0 0 14px">${cycle({labels:['','','Check',''],r:40,ls:14,padX:36,padY:36,sw:1.8,arrow:5.4,gap:36,base:'var(--theme-quiet-ring)',tones:['var(--theme-quiet-ring)','var(--theme-quiet-ring)','var(--theme-human-ring)','var(--theme-quiet-ring)'],labelTones:['var(--theme-quiet-ring)','var(--theme-quiet-ring)','var(--accent)','var(--theme-quiet-ring)']})}</div>
-      <p style="font-size:17px;line-height:1.42;margin-bottom:14px">The agent makes its own call on a copy. Compare the two decisions afterward.</p>
-      <div class="chiprow" style="justify-content:flex-start"><span class="chip human">Analyst signs off</span></div>
+    <div class="" style="display:flex;flex-direction:column;gap:10px">
+      <div style="height:62px"><span style="font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--faint);font-weight:600">STEP 1</span><div style="font-family:var(--serif);font-size:25px;font-weight:600;color:var(--ink);line-height:1.15;margin-top:4px">Analyst only</div></div>
+      <div style="height:50px;font-size:15.5px;line-height:1.3;color:var(--ink-2);border-top:1px solid var(--rule-2);padding-top:8px">Agent registered, owner named</div>
+      <div style="height:78px;padding:10px 12px;font-size:17.5px;line-height:1.3;border:1px dashed var(--rule-2);color:var(--faint)">Nothing yet</div>
+      <div style="height:78px;padding:10px 12px;font-size:17.5px;line-height:1.3;background:var(--paper-2);border:1px solid var(--rule-2);color:var(--ink)">Checks the report and decides</div>
+      <div style="height:58px;background:var(--accent);color:#17191F;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px">Analyst</div>
     </div>
-    <div class="card lift frag" style="margin-top:18px;padding:20px 20px 22px">
-      <span class="n">RUNG 2</span>
-      <div style="font-family:var(--serif);font-size:25px;line-height:1.15;font-weight:600;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em">Agent recommends</div>
-      <div style="display:flex;justify-content:center;margin:0 0 14px">${cycle({labels:['','','Check',''],r:40,ls:14,padX:36,padY:36,sw:1.8,arrow:5.4,gap:36,base:'var(--theme-quiet-ring)',tones:['var(--theme-quiet-ring)','var(--theme-quiet-ring)','var(--theme-human-ring)','var(--theme-quiet-ring)'],labelTones:['var(--theme-quiet-ring)','var(--theme-quiet-ring)','var(--accent)','var(--theme-quiet-ring)']})}</div>
-      <p style="font-size:17px;line-height:1.42;margin-bottom:14px">The analyst sees “send” or “hold” and makes the final call.</p>
-      <div class="chiprow" style="justify-content:flex-start"><span class="chip human">Analyst signs off</span></div>
+    <div class="frag" style="display:flex;flex-direction:column;gap:10px">
+      <div style="height:62px"><span style="font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--faint);font-weight:600">STEP 2</span><div style="font-family:var(--serif);font-size:25px;font-weight:600;color:var(--ink);line-height:1.15;margin-top:4px">Shadow</div></div>
+      <div style="height:50px;font-size:15.5px;line-height:1.3;color:var(--ink-2);border-top:1px solid var(--rule-2);padding-top:8px">Hold criteria written down</div>
+      <div style="height:78px;padding:10px 12px;font-size:17.5px;line-height:1.3;background:#22303D;border:1px solid #3B4D5E;color:var(--taupe)">Writes “send” or “hold” on a copy</div>
+      <div style="height:78px;padding:10px 12px;font-size:17.5px;line-height:1.3;background:var(--paper-2);border:1px solid var(--rule-2);color:var(--ink)">Decides as usual, then compares</div>
+      <div style="height:58px;background:var(--accent);color:#17191F;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px">Analyst</div>
     </div>
-    <div class="card lift frag" style="margin-top:0px;padding:20px 20px 22px">
-      <span class="n">RUNG 3</span>
-      <div style="font-family:var(--serif);font-size:25px;line-height:1.15;font-weight:600;color:var(--ink);margin-bottom:6px;letter-spacing:-.01em">Agent sends routine reports</div>
-      <div style="display:flex;justify-content:center;margin:0 0 14px">${cycle({labels:['','','Check',''],r:40,ls:14,padX:36,padY:36,sw:1.8,arrow:5.4,gap:36,base:'var(--theme-quiet-ring)',tones:['var(--theme-quiet-ring)','var(--theme-quiet-ring)','var(--theme-agent-ring)','var(--theme-quiet-ring)'],labelTones:['var(--theme-quiet-ring)','var(--theme-quiet-ring)','var(--theme-taupe)','var(--theme-quiet-ring)']})}</div>
-      <p style="font-size:17px;line-height:1.42;margin-bottom:14px">Routine reports go out when agreed checks pass. Exceptions wait for the analyst.</p>
-      <div class="chiprow" style="justify-content:flex-start"><span class="chip agent">Analyst gets exceptions</span></div>
+    <div class="frag" style="display:flex;flex-direction:column;gap:10px">
+      <div style="height:62px"><span style="font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--faint);font-weight:600">STEP 3</span><div style="font-family:var(--serif);font-size:25px;font-weight:600;color:var(--ink);line-height:1.15;margin-top:4px">Recommends</div></div>
+      <div style="height:50px;font-size:15.5px;line-height:1.3;color:var(--ink-2);border-top:1px solid var(--rule-2);padding-top:8px">Shadow misses reviewed</div>
+      <div style="height:78px;padding:10px 12px;font-size:17.5px;line-height:1.3;background:#22303D;border:1px solid #3B4D5E;color:var(--taupe)">Shows “send” or “hold” first</div>
+      <div style="height:78px;padding:10px 12px;font-size:17.5px;line-height:1.3;background:var(--paper-2);border:1px solid var(--rule-2);color:var(--ink)">Makes the final call</div>
+      <div style="height:58px;background:var(--accent);color:#17191F;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px">Analyst</div>
+    </div>
+    <div class="frag" style="display:flex;flex-direction:column;gap:10px">
+      <div style="height:62px"><span style="font-family:var(--mono);font-size:13px;letter-spacing:.12em;color:var(--faint);font-weight:600">STEP 4</span><div style="font-family:var(--serif);font-size:25px;font-weight:600;color:var(--ink);line-height:1.15;margin-top:4px">Sends routine</div></div>
+      <div style="height:50px;font-size:15.5px;line-height:1.3;color:var(--ink-2);border-top:1px solid var(--rule-2);padding-top:8px">Overrides reviewed, checks agreed</div>
+      <div style="height:78px;padding:10px 12px;font-size:17.5px;line-height:1.3;background:#22303D;border:1px solid #3B4D5E;color:var(--taupe)">Sends when agreed checks pass</div>
+      <div style="height:78px;padding:10px 12px;font-size:17.5px;line-height:1.3;background:var(--paper-2);border:1px solid var(--rule-2);color:var(--ink)">Handles exceptions, owns the rule</div>
+      <div style="display:flex;gap:4px;height:58px"><div style="flex:3;background:#22303D;border:1px solid #3B4D5E;color:var(--taupe);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:17px">Agent · routine</div><div style="flex:2.2;background:var(--accent);color:#17191F;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;text-align:center;line-height:1.15">Analyst:<br>exceptions</div></div>
     </div>
   </div>
-  <p class="frag" style="font-size:21px;margin-top:22px;max-width:70ch;color:var(--ink-2)">Before giving the agent more authority, look at the reports it would have sent by mistake. Time in service is not evidence.</p>
+  <p class="frag" style="font-size:20px;margin-top:20px;color:var(--ink-2);max-width:none">Move up on the reports it would have sent by mistake, not on time in service.</p>
+  <p class="frag" style="font-size:20px;margin-top:8px;color:var(--accent);max-width:none">↓ An incident, drift, or a material change: step back down.</p>
 </div>`},
 
 {act:"VI · Trust is earned", notes:`• What would make me take some of that authority back? The obvious one is an incident. The agent let a bad report through. While we work out why, approvals go back to a person.
 • Drift is a bit quieter. Maybe the mix of reports has changed and the agent is suddenly seeing a lot of cases we barely tested. I’d want to see how it does on those before leaving it on auto-accept.
 • The easy one to miss is a change of purpose. Someone says, “This works great for our internal report. Let’s use it for the client version.” Same model, same code, different consequences if we get it wrong. That deserves a fresh decision.
+• Remember the analyst at the start who rewrote the calculation behind the Friday report? Same idea. A material change sends you back down a step.
 [If time is tight, just use the internal-to-client report example.]`,
 html:`<div class="slide wide">
   <h2 style="margin-bottom:12px">When should we bring a person back in?</h2>
@@ -955,7 +970,7 @@ html:`<div class="slide center">
   <p class="frag" style="font-size:21px;margin-top:26px;max-width:62ch;text-align:center;color:var(--muted)">The operating team sets limits. Validators test the system. Internal audit reviews how well both did their jobs.</p>
 </div>`},
 
-{act:"Close", notes:`• Back to the analyst on the Friday report. You might be comfortable letting them sign off on the routine version because you’ve seen their work, you know what they check, and they know when to bring something back to you.
+{act:"Close", notes:`• Back to the analyst on the Friday report. You might be comfortable letting them sign off on the routine version because you’ve seen their work, you know what they check, and they know when to bring something back to you. That’s where the Friday report ends up: the agent sends the routine pack, and the Friday with the missing prices still lands on the analyst’s desk.
 • I’d give an agent that authority the same way. Start with a specific job. Watch it do the job under supervision. Look hard at the misses. Then decide which cases it can accept and which ones still need a person.
 • And if somebody asks who owns that decision, we ought to be able to give them a name. That person sets the criteria up front and can take the authority back. When a result goes through, record what happened while you still have the evidence.
 • End on “Autonomy is earned, not assumed.” Then stop. A reviewer who can flag a result but can’t stop the work isn’t in the loop, they’re in the minutes. Say that out loud; don’t put it on a slide.`,
