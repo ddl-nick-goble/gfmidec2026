@@ -473,8 +473,8 @@ const SLIDES = [
 • Suppose the agent wrote the code, ran the backtest, looked at the result, and told me it all checks out. Which part of that would I be comfortable putting my name on?
 • That’s what I want to get into today. What would give us enough confidence to use the result? Who gets to decide? And once we’ve seen the agent do this a few times, how much can we let it do on its own?
 [Before you walk on: timing. Four demos played in full run 9:45, which won't fit. Played as cued they come to about 5½ minutes: vibe coding 0:20–0:52, 1:28–1:34 and 2:12–2:30, control full (2:05), validation full (1:12), audit 1:05–1:50 and 2:30–2:55. Cue points were read off stills taken every 6–10 seconds, so allow ±5 seconds.]
-[If you're behind, cut in this order: (1) second half of the vibe-coding clip, stop at "Accept this plan?" and describe what the app produced; (2) slide 16, take one answer instead of three; (3) slide 19, one sentence; (4) the audit demo, describe it over slide 24.]
-[Checkpoints, estimates until you've run it once with T: minute 7 at slide 8, minute 12 at slide 13, minute 17 at slide 18, minute 21 at slide 21.]
+[If you're behind, cut in this order: (1) second half of the vibe-coding clip, stop at "Accept this plan?" and describe what the app produced; (2) slide 17, take one answer instead of three; (3) slide 20, one sentence; (4) the audit demo, describe it over slide 25.]
+[Checkpoints, estimates until you've run it once with T: minute 7 at slide 8, minute 12 at slide 14, minute 17 at slide 19, minute 21 at slide 22.]
 [Kicker says "GFMI · December 2026". Change it if that isn't the event name.]`,
 html:`<div class="slide center">
   <div class="kicker">GFMI &middot; December 2026</div>
@@ -657,6 +657,38 @@ html:`<div class="slide wide center">
     </div>
   </div>
   <p class="frag" style="font-size:22px;margin-top:22px;max-width:66ch;text-align:center">I used to review each edit. Now I can come back to a finished backtest.</p>
+</div>`},
+
+{act:"III · The loop isn't new", notes:`[About minute 10. One loop on screen; two clicks bring in the bigger ones, one more for the line at the bottom.]
+• Here’s what’s changed over the last couple of years. One turn of the loop used to get me a function. I’d read the returns calculation and try it on three prices I could check by hand.
+[Click: the feature.]
+• Then one turn got me a feature: the whole backtest, with its tests.
+[Click: the app.]
+• Today one turn got me an app. That’s the demo you just watched.
+[Click: bottom line.]
+• So we trust more and more work to each turn. Nobody decided that in a meeting. It crept up one auto-accept at a time. When one turn does this much, a single missed error carries further, so review has to be sized to the scope and risk of the change, not to habit.
+• So where in that bigger loop does oversight happen?`,
+html:`<div class="slide wide center">
+  <h2 style="margin-bottom:6px">The loop has gotten bigger</h2>
+  <p style="font-size:22px;margin-bottom:18px;color:var(--ink-2);text-align:center;max-width:none">What one turn gets me</p>
+  <div class="cols3" style="gap:44px;align-items:stretch">
+    <div class="cycwrap">
+      <div class="cap-t">A function</div>
+      <div class="art">${cycle({labels:['','','',''],r:42,padX:10,padY:10,sw:1.7,arrow:5.4,gap:36})}</div>
+      <div style="font-size:18px;color:var(--ink-2);text-align:center">the returns calculation</div>
+    </div>
+    <div class="cycwrap frag">
+      <div class="cap-t">A feature</div>
+      <div class="art">${cycle({labels:['','','',''],r:75,padX:10,padY:10,sw:2,arrow:7.2,gap:33})}</div>
+      <div style="font-size:18px;color:var(--ink-2);text-align:center">the backtest, with tests</div>
+    </div>
+    <div class="cycwrap frag">
+      <div class="cap-t">An app</div>
+      <div class="art">${cycle({labels:['','','',''],r:113,padX:10,padY:10,sw:2.3,arrow:9.6,gap:30})}</div>
+      <div style="font-size:18px;color:var(--ink-2);text-align:center">the backtest app</div>
+    </div>
+  </div>
+  <p class="frag" style="font-size:22px;margin-top:22px;max-width:66ch;text-align:center">Over time we trust more work to each turn. Review has to grow with the scope and risk of the change.</p>
 </div>`},
 
 {act:"III · The loop isn't new", notes:`• If I write a really good prompt, I’ve told the agent what I want. I still haven’t seen what it did. The chance to catch something comes when I can put the actual result next to what I expected.
@@ -861,7 +893,7 @@ html:`<div class="slide wide">
   </div>
 </div>`},
 
-{act:"VII · Evidence", notes:`[Aim for minute 20. If past minute 21, play control and validation, then cover audit on slide 24.]
+{act:"VII · Evidence", notes:`[Aim for minute 20. If past minute 21, play control and validation, then cover audit on slide 25.]
 • Let’s get back to the laptop. Suppose I’m the person reviewing an exception. What would I want in front of me? The original request, the rule that fired, the result, and what the agent tried to do next.
 • The easiest time to collect all that is while it’s happening. The agent can run the test, pull together the evidence, and flag the case. Now I can spend my time on the bit that takes judgment. Should we let this through? Do we need to change the rule?
 • I’ll show you three pieces of that workflow. First, where the limits get enforced. Then, what the validator sees. Finally, what’s there for someone reviewing the decision later.`,
@@ -1004,7 +1036,7 @@ html:`<div class="slide">
 • Zillow Offers, 2021: the model never changed and the world did.
 • PRA SS1/23 Principle 5: post-model adjustments, the human override itself, get independent review.
 • EU AI Act Article 14(4)(b) and (d): automation bias, and the authority to disregard or override. That’s the anti-rubber-stamp clause.
-[For guidance, go to slide 27. For the working definition of a model, go to slide 28.]`,
+[For guidance, go to slide 28. For the working definition of a model, go to slide 29.]`,
 html:`<div class="slide center">
   <h1 style="font-size:58px">Questions?</h1>
   <div class="rule short" style="margin-top:32px;margin-bottom:24px"></div>

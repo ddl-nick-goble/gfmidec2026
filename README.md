@@ -1,6 +1,6 @@
 # GFMI December 2026
 
-*Trust the Loop, Not the Model.* 28-slide HTML deck, self-contained apart from the demo videos.
+*Trust the Loop, Not the Model.* 29-slide HTML deck, self-contained apart from the demo videos.
 
 Live at **https://ddl-nick-goble.github.io/gfmidec2026/**
 
@@ -11,8 +11,8 @@ Live at **https://ddl-nick-goble.github.io/gfmidec2026/**
 | File | What |
 |---|---|
 | `index.html` | The deck. CSS, JS and the Jack illustration are all inline. 400 KB, no CDN. The deck itself |
-| `trust-the-loop.pdf` | The 26 main slides as a handout, one per page |
-| `trust-the-loop-notes.pdf` | All 28 slides with speaker notes, one per page, for printing |
+| `trust-the-loop.pdf` | The 27 main slides as a handout, one per page |
+| `trust-the-loop-notes.pdf` | All 29 slides with speaker notes, one per page, for printing |
 | `prep-videos.sh` | ffmpeg wrapper that makes a raw recording web-ready |
 | `.nojekyll` | Stops GitHub from running Jekyll over the files |
 | `demo-*.mp4` | All four demos, 75 MB together |
@@ -47,9 +47,9 @@ The URL tracks your position, so `.../gfmidec2026/#16` opens at slide 16 and a r
 
 ```
 demo-vibe-coding.mp4     slide 6    committed, 16.8 MB, 2:35
-demo-control.mp4         slide 21   committed, 15.8 MB, 2:05
-demo-validate.mp4        slide 22   committed, 17.6 MB, 1:12
-demo-audit.mp4           slide 23   committed, 24.9 MB, 3:53
+demo-control.mp4         slide 22   committed, 15.8 MB, 2:05
+demo-validate.mp4        slide 23   committed, 17.6 MB, 1:12
+demo-audit.mp4           slide 24   committed, 24.9 MB, 3:53
 ```
 
 All four are committed. Any that were missing would show a placeholder card naming the file, so the deck stays presentable if one is ever swapped out.
@@ -83,7 +83,7 @@ Measured, not assumed. On a range-capable server with a 6.7 MB demo in place:
 
 - **Page load transfers around 600 KB**, which is the deck plus four poster frames. Zero video bytes.
 - Each video's `src` is withheld until you are one slide away from it. The deck asks the server whether the file exists with a `HEAD` request, which transfers nothing, and uses that to decide between the video and the placeholder card.
-- Arriving at slide 20 starts buffering slide 21's demo, so it's ready when you get there.
+- Arriving at slide 21 starts buffering slide 22's demo, so it's ready when you get there.
 
 Chrome does not reliably honour `preload="metadata"` on a large file, so relying on that alone pulled all four videos on page load. This does not.
 
