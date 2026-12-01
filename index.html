@@ -710,27 +710,31 @@ html:`<div class="slide">
 
 {act:"IV · Independent checks", notes:`[Aim for minute 12.]
 • What if I give the job to a second model? Suppose I hand both models the same vendor document, and the document has a mistake in it. They might agree with each other perfectly. I’d still have the same mistake.
-• I’d want the checker to have something it can verify for itself. In the backtest, give it the underlying dates and the original requirement. Let it actually compare the two. That’s the audit trail: whatever the checker says, I can trace it back to what it looked at.
-• Then, who can stop the work? That’s assignment of duties. The person who wrote the report isn’t the person who gets to wave it through. A named owner can accept it, reject it, or stop the run.
-• Last, standardization. Decide what counts as a pass before it sees the answer, and write it down so every check gets measured the same way. Then give someone the authority to act on a failure. We’ll come back to those questions when I show you a model doing validation.`,
+• So I ask three questions, in the same order as the three lines on the next slide. First, standardization. Decide what counts as a pass before it sees the answer, and write it down so every check gets measured the same way.
+[Click.]
+• Second, who can stop the work? That’s assignment of duties. The person who wrote the report isn’t the person who gets to wave it through. A named owner can accept it, reject it, or stop the run.
+[Click.]
+• Third, the audit trail. I’d want the checker to have something it can verify for itself. In the backtest, give it the underlying dates and the original requirement and let it compare the two. Whatever the checker says, I can trace it back to what it looked at.
+[Click: bottom line.]
+• We’ll come back to those questions when I show you a model doing validation.`,
 html:`<div class="slide wide">
   <h2 style="margin-bottom:14px;max-width:26ch">When can a second model give us an independent check?</h2>
   <p style="font-size:22px;margin-bottom:36px;max-width:60ch">Ask three questions.</p>
   <div class="cols3">
-    <div class="card lift">
-      <span class="n" style="font-size:14px;letter-spacing:.14em;font-weight:700;color:var(--accent);margin-bottom:12px;display:block">1 · AUDIT TRAIL</span>
-      <div style="font-family:var(--serif);font-size:27px;line-height:1.2;font-weight:600;color:var(--ink);margin-bottom:14px;letter-spacing:-.01em">What evidence does it use?</div>
-      <p>The checker gets the original requirements and evidence it can verify for itself.</p>
+    <div class="card lift" style="border-top:3px solid var(--agent)">
+      <span class="n" style="font-size:14px;letter-spacing:.14em;font-weight:700;color:var(--agent);margin-bottom:12px;display:block">1 · STANDARDIZATION</span>
+      <div style="font-family:var(--serif);font-size:27px;line-height:1.2;font-weight:600;color:var(--ink);margin-bottom:14px;letter-spacing:-.01em">When did we set the criteria?</div>
+      <p>Write down what passes before anyone sees the result.</p>
     </div>
-    <div class="card lift frag">
-      <span class="n" style="font-size:14px;letter-spacing:.14em;font-weight:700;color:var(--accent);margin-bottom:12px;display:block">2 · ASSIGNMENT OF DUTIES</span>
+    <div class="card lift frag" style="border-top:3px solid var(--human)">
+      <span class="n" style="font-size:14px;letter-spacing:.14em;font-weight:700;color:var(--human);margin-bottom:12px;display:block">2 · ASSIGNMENT OF DUTIES</span>
       <div style="font-family:var(--serif);font-size:27px;line-height:1.2;font-weight:600;color:var(--ink);margin-bottom:14px;letter-spacing:-.01em">Who can stop the work?</div>
       <p>A named owner sets the criteria and can accept the result, reject it, or stop the run.</p>
     </div>
-    <div class="card lift frag">
-      <span class="n" style="font-size:14px;letter-spacing:.14em;font-weight:700;color:var(--accent);margin-bottom:12px;display:block">3 · STANDARDIZATION</span>
-      <div style="font-family:var(--serif);font-size:27px;line-height:1.2;font-weight:600;color:var(--ink);margin-bottom:14px;letter-spacing:-.01em">When did we set the criteria?</div>
-      <p>Write down what passes before anyone sees the result.</p>
+    <div class="card lift frag" style="border-top:3px solid var(--third)">
+      <span class="n" style="font-size:14px;letter-spacing:.14em;font-weight:700;color:var(--third);margin-bottom:12px;display:block">3 · AUDIT TRAIL</span>
+      <div style="font-family:var(--serif);font-size:27px;line-height:1.2;font-weight:600;color:var(--ink);margin-bottom:14px;letter-spacing:-.01em">What evidence does it use?</div>
+      <p>The checker gets the original requirements and evidence it can verify for itself.</p>
     </div>
   </div>
   <p class="frag" style="font-size:21px;margin-top:36px;max-width:64ch;color:var(--ink-2)">Three reviewers can all miss the same error in a vendor document.</p>
